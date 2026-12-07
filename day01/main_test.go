@@ -20,31 +20,45 @@ func loadExample(t *testing.T) []int {
 	return ids
 }
 
-func TestTopIDsExample(t *testing.T) {
+func TestMostCommonExample(t *testing.T) {
 	// given
 	ids := loadExample(t)
 
 	// when
-	got := topIDs(ids, 3)
+	got := mostCommon(ids, 3)
 
 	// then
 	want := []int{57, 43, 76}
 	if !slices.Equal(got, want) {
-		t.Errorf("topIDs = %v, want %v", got, want)
+		t.Errorf("mostCommon = %v, want %v", got, want)
 	}
 }
 
-func TestTopIDsTieBreaksBySmallerID(t *testing.T) {
+func TestLeastCommonExample(t *testing.T) {
+	// given
+	ids := loadExample(t)
+
+	// when
+	got := leastCommon(ids, 3)
+
+	// then
+	want := []int{78, 45, 55}
+	if !slices.Equal(got, want) {
+		t.Errorf("leastCommon = %v, want %v", got, want)
+	}
+}
+
+func TestRankIDsTieBreaksBySmallerID(t *testing.T) {
 	// given
 	ids := []int{9, 9, 5, 5, 7, 7}
 
 	// when
-	got := topIDs(ids, 2)
+	got := rankIDs(ids)
 
 	// then
-	want := []int{5, 7}
+	want := []int{5, 7, 9}
 	if !slices.Equal(got, want) {
-		t.Errorf("topIDs = %v, want %v", got, want)
+		t.Errorf("rankIDs = %v, want %v", got, want)
 	}
 }
 
@@ -58,5 +72,18 @@ func TestPart1Example(t *testing.T) {
 	// then
 	if want := 186276; got != want {
 		t.Errorf("part1 = %d, want %d", got, want)
+	}
+}
+
+func TestPart2Example(t *testing.T) {
+	// given
+	ids := loadExample(t)
+
+	// when
+	got := part2(ids)
+
+	// then
+	if want := 193050; got != want {
+		t.Errorf("part2 = %d, want %d", got, want)
 	}
 }

@@ -27,7 +27,7 @@ func parse(r io.Reader) ([]int, error) {
 	return ids, sc.Err()
 }
 
-func topIDs(ids []int, k int) []int {
+func rankIDs(ids []int) []int {
 	counts := make(map[int]int)
 	for _, id := range ids {
 		counts[id]++
@@ -43,18 +43,33 @@ func topIDs(ids []int, k int) []int {
 		}
 		return a < b // the puzzle doesn't say how to break ties
 	})
-	if len(unique) > k {
-		unique = unique[:k]
-	}
 	return unique
 }
 
-func part1(ids []int) int {
-	product := 1
-	for _, id := range topIDs(ids, 3) {
-		product *= id
+func mostCommon(ids []int, k int) []int {
+	ranked := rankIDs(ids)
+	return ranked[:min(k, len(ranked))]
+}
+
+func leastCommon(ids []int, k int) []int {
+	ranked := rankIDs(ids)
+	return ranked[max(0, len(ranked)-k):]
+}
+
+func product(nums []int) int {
+	p := 1
+	for _, n := range nums {
+		p *= n
 	}
-	return product
+	return p
+}
+
+func part1(ids []int) int {
+	return product(mostCommon(ids, 3))
+}
+
+func part2(ids []int) int {
+	return product(leastCommon(ids, 3))
 }
 
 func main() {
@@ -75,4 +90,5 @@ func main() {
 		os.Exit(1)
 	}
 	fmt.Println("Part 1:", part1(ids))
+	fmt.Println("Part 2:", part2(ids))
 }
