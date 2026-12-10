@@ -66,16 +66,40 @@ test_example_sum() {
     parse_buttons '[9] [*9] [/2] [1->9] [oct] [bksp]'
 
     # when
-    reachable_sum 3 "${BUTTONS[@]}"
+    reachable_sum 3 0 "${BUTTONS[@]}"
 
     # then
     expect "example sum" "$REPLY" 4268
+}
+
+test_overflowing_press_does_nothing() {
+    # given
+    parse_buttons '[4096] [*2]'
+
+    # when
+    reachable_sum any 4 "${BUTTONS[@]}"
+
+    # then
+    expect "4096 and 8192, but no 16384" "$REPLY" $(( 4096 + 8192 ))
+}
+
+test_part2_example() {
+    # given
+    parse_buttons '[9] [*9] [/2] [1->9] [oct] [bksp]'
+
+    # when
+    reachable_sum any 4 "${BUTTONS[@]}"
+
+    # then
+    expect "part 2 example sum" "$REPLY" 35332647
 }
 
 test_button_examples
 test_replace_drops_leading_zeros
 test_parse_buttons
 test_example_sum
+test_overflowing_press_does_nothing
+test_part2_example
 
 if (( failures == 0 )); then
     echo ok
