@@ -55,21 +55,26 @@ press() {
     esac
 }
 
+# reachable_sum <presses|any> <max_digits, 0 = unlimited> <buttons...>
 reachable_sum() {
     local presses=$1
-    shift
+    local max_digits=$2
+    shift 2
     local -A seen=([0]=1)
     local frontier=(0)
     local next=()
     local value
     local button
     local sum=0
-    local step
-    for (( step = 0; step < presses; step++ )); do
+    local step=0
+    while (( ${#frontier[@]} > 0 )) && [[ $presses == any || $step -lt $presses ]]; do
         next=()
         for value in "${frontier[@]}"; do
             for button in "$@"; do
                 press "$value" "$button" || return 1
+                if (( max_digits > 0 && ${#REPLY} > max_digits )); then
+                    continue
+                fi
                 if [[ -z ${seen[$REPLY]+set} ]]; then
                     seen[$REPLY]=1
                     next+=("$REPLY")
@@ -77,6 +82,7 @@ reachable_sum() {
             done
         done
         frontier=("${next[@]}")
+        step=$(( step + 1 ))
     done
     for value in "${!seen[@]}"; do
         sum=$(( sum + value ))
