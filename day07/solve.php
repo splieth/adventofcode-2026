@@ -11,4 +11,6 @@ if ($text === false) {
     exit(1);
 }
 
-echo 'Part 1: ', implode(',', locate($text, 'SHOVEL')), "\n";
+$known = solveLocations(parseInstructions($text));
+echo 'Part 1: ', implode(',', locate($known, 'SHOVEL')), "\n";
+echo 'Part 2: ', implode(',', locate($known, 'X')), "\n";
