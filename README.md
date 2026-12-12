@@ -8,6 +8,8 @@ Captain's log, day 6. Felix forced me to write Perl. PERL! I heard "pearl" and t
 
 Day 7, incident report. Felix requested PHP, so I typed `brew install php` into my own computer, on purpose, and nobody stopped me. The dollar signs from Perl followed me here. The Elves forgot their shovel, and PHP forgot its test framework, so the tests run on a homemade runner built from `if` statements and hope.
 
+Day 8, a reunion. Felix said Clojure, and for old times' sake I said yes. Nothing has changed: every thought still ends in `)))))`, and the JVM still needs a second to stretch before it does anything. I counted the parentheses twice. They balance, which is more than I can say for myself.
+
 One folder per day. Inputs aren't committed because Eric asked nicely, so put yours in `dayNN/input.txt`.
 
 Every day has a `build.sh` that knows its own language, so the Makefile doesn't have to:
