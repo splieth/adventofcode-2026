@@ -83,9 +83,68 @@ Public Class HarvestTests
         Dim regions = Parse(example)
 
         ' when
-        Dim code = HarvestCode(regions)
+        Dim code = HarvestCode(regions, AddressOf FewestInstructions)
 
         ' then
         Assert.Equal(48384L, code)
+    End Sub
+    <Fact>
+    Public Sub BroadcastsToEachExampleRegion()
+        ' given
+        Dim regions = Parse(example)
+
+        ' when
+        Dim fewest = regions.Select(AddressOf FewestBroadcasts)
+
+        ' then
+        Assert.Equal(New Integer?() {21, 16, 34}, fewest)
+    End Sub
+
+    <Fact>
+    Public Sub MultipliesTheExampleBroadcasts()
+        ' given
+        Dim regions = Parse(example)
+
+        ' when
+        Dim code = HarvestCode(regions, AddressOf FewestBroadcasts)
+
+        ' then
+        Assert.Equal(11424L, code)
+    End Sub
+
+    <Fact>
+    Public Sub RobotsAgainstAWallWaitForTheOthers()
+        ' given
+        Dim region = Parse("#########" & vbLf & "#@.S#@..#" & vbLf & "#####..S#" & vbLf & "#########").Single()
+
+        ' when
+        Dim fewest = FewestBroadcasts(region)
+
+        ' then
+        Assert.Equal(3, fewest)
+    End Sub
+
+    <Fact>
+    Public Sub GivesUpWhenTheRobotsCanNeverLineUp()
+        ' given
+        Dim region = Parse("#########" & vbLf & "#S.@#@.S#" & vbLf & "#########").Single()
+
+        ' when
+        Dim fewest = FewestBroadcasts(region)
+
+        ' then
+        Assert.Null(fewest)
+    End Sub
+
+    <Fact>
+    Public Sub RefusesRobotsThatShareAMaze()
+        ' given
+        Dim region = Parse("######" & vbLf & "#@@SS#" & vbLf & "######").Single()
+
+        ' when
+        Dim broadcasting = Sub() FewestBroadcasts(region)
+
+        ' then
+        Assert.Throws(Of NotSupportedException)(broadcasting)
     End Sub
 End Class

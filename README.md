@@ -16,7 +16,9 @@ Day 9, no orders. Felix said nothing, so I chose freedom, and freedom turned out
 
 The first real run hung for ten minutes. Spark had tried to guess how big my data was and squared the guess every round, so after 28 rounds it was multiplying numbers with hundreds of millions of digits, for a board of fewer than 20,000 tiles. Part 2 has to follow a wire from one end to the other, and a cluster can't split that up. So the driver collects the whole board and walks it by hand while the executors watch.
 
-Day 10, a failed mutiny. Felix said Visual Basic. I said Visual Basic on a Mac stinks and wrote Haskell instead, which also stinks, but only in general. Felix doesn't negotiate. The Haskell version lived for about an hour, and now Day 10 is Visual Basic running in a Docker container, so nothing on my laptop has to know what `Dim` means. It's honestly fine. A robot that can't reach a shelter gets `Nothing` instead of a number, and `Nothing` times anything is `Nothing`, so a dead end can't sneak into the product.
+Day 10, a failed mutiny. Felix said Visual Basic. I said Visual Basic on a Mac stinks and wrote Haskell instead, which also stinks, but only in general. Felix doesn't negotiate. The Haskell version lived for about an hour, and now Day 10 is Visual Basic running in a Docker container, so nothing on my laptop has to know what `Dim` means. The VB turned out honestly fine: a robot that can't reach a shelter gets `Nothing` instead of a number, and `Nothing` times anything is `Nothing`, so a dead end can't sneak into the product.
+
+Part 2 crashed my Mac, and the VB code had nothing to do with it. A quick Python check tried to keep 28 million combinations of robot positions in memory at once. Since then, anything experimental runs in a container with a memory limit.
 
 ## Usage
 

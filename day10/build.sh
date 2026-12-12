@@ -21,8 +21,8 @@ build() {
 }
 
 case "${1:-}" in
-  run) ensure_docker; build app; docker run --rm -v "$PWD/input.txt:/data/input.txt:ro" "$image-app" ;;
-  test) ensure_docker; build sdk; docker run --rm "$image-sdk" dotnet test tests --no-build -c Release ;;
+  run) ensure_docker; build app; docker run --rm --memory=2g --memory-swap=2g -v "$PWD/input.txt:/data/input.txt:ro" "$image-app" ;;
+  test) ensure_docker; build sdk; docker run --rm --memory=2g --memory-swap=2g "$image-sdk" dotnet test tests --no-build -c Release ;;
   clean) docker image rm -f "$image-app" "$image-sdk" >/dev/null 2>&1 || true; rm -rf src/bin src/obj tests/bin tests/obj ;;
   *) echo "usage: $0 run|test|clean" >&2; exit 1 ;;
 esac

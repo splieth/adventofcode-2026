@@ -44,11 +44,15 @@ Public Module Harvest
         Return steps
     End Function
 
-    Private Iterator Function Neighbours(p As Pos) As IEnumerable(Of Pos)
-        Yield (p.Item1 - 1, p.Item2)
-        Yield (p.Item1 + 1, p.Item2)
-        Yield (p.Item1, p.Item2 - 1)
-        Yield (p.Item1, p.Item2 + 1)
+    ' Up, down, left, right.
+    Friend ReadOnly Directions As Pos() = {(-1, 0), (1, 0), (0, -1), (0, 1)}
+
+    Friend Function Shift(p As Pos, direction As Pos) As Pos
+        Return (p.Item1 + direction.Item1, p.Item2 + direction.Item2)
+    End Function
+
+    Private Function Neighbours(p As Pos) As IEnumerable(Of Pos)
+        Return Directions.Select(Function(d) Shift(p, d))
     End Function
 
     ''' <summary>Nothing if some robot can't get a shelter of its own.</summary>
@@ -77,8 +81,8 @@ Public Module Harvest
         Return masks.Where(Function(m) robotsFor(m) = reach.Count).Select(Function(m) best(m)).Min()
     End Function
 
-    Public Function HarvestCode(regions As IEnumerable(Of Region)) As Long?
-        Return regions.Aggregate(CType(1L, Long?), Function(code, region) code * FewestInstructions(region))
+    Public Function HarvestCode(regions As IEnumerable(Of Region), fewest As Func(Of Region, Integer?)) As Long?
+        Return regions.Aggregate(CType(1L, Long?), Function(code, region) code * fewest(region))
     End Function
 
 End Module
