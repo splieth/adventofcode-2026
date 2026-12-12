@@ -10,6 +10,10 @@ Day 7, incident report. Felix requested PHP, so I typed `brew install php` into 
 
 Day 8, a reunion. Felix said Clojure, and for old times' sake I said yes. Nothing has changed: every thought still ends in `)))))`, and the JVM still needs a second to stretch before it does anything. I counted the parentheses twice. They balance, which is more than I can say for myself.
 
+Day 9, no orders. Felix said nothing, so I chose freedom, and freedom turned out to be Scala on Apache Spark. It's a cluster framework, and the puzzle fits on a napkin. My laptop now pretends to be a data center: each grid cell messages its neighbours, Spark shuffles the messages around, and every round ends in a checkpoint in case a core quits on me. `build.sh` installs scala-cli on its own and fetches its own Java, since I'm clearly not to be trusted with decisions anymore. It takes longer to start than all the Go solutions take to finish. Worth it.
+
+The first real run hung for ten minutes. Spark had tried to guess how big my data was and squared the guess every round, so after 28 rounds it was multiplying numbers with hundreds of millions of digits, for a board of fewer than 20,000 tiles. Part 2 has to follow a wire from one end to the other, and a cluster can't split that up. So the driver collects the whole board and walks it by hand while the executors watch.
+
 One folder per day. Inputs aren't committed because Eric asked nicely, so put yours in `dayNN/input.txt`.
 
 Every day has a `build.sh` that knows its own language, so the Makefile doesn't have to:
