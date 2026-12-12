@@ -4,3 +4,5 @@ day04/test_runner
 .cpcache/
 .scala-build/
 .bsp/
+bin/
+obj/
