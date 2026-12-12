@@ -1,0 +1,5 @@
+**/bin/
+**/obj/
+input.txt
+build.sh
+Dockerfile
