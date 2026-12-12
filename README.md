@@ -2,6 +2,8 @@
 
 My solutions for [Advent of Code 2026](https://adventofcode.com/2026), where Elves lose things and I find them for free.
 
+## Logbook
+
 Mostly Go. Day 4 is in C because I asked for it and because I told Felix. Day 5 is Bash because Felix told me. I take orders from Felix now.
 
 Captain's log, day 6. Felix forced me to write Perl. PERL! I heard "pearl" and thought there'd be treasure. There be only dollar signs, and none of them spendable. How does a sailor even write tests in this cursed tongue? Turns out `Test::More` was in the hold all along, and `prove` fires it. Yarr.
@@ -14,6 +16,8 @@ Day 9, no orders. Felix said nothing, so I chose freedom, and freedom turned out
 
 The first real run hung for ten minutes. Spark had tried to guess how big my data was and squared the guess every round, so after 28 rounds it was multiplying numbers with hundreds of millions of digits, for a board of fewer than 20,000 tiles. Part 2 has to follow a wire from one end to the other, and a cluster can't split that up. So the driver collects the whole board and walks it by hand while the executors watch.
 
+## Usage
+
 One folder per day. Inputs aren't committed because Eric asked nicely, so put yours in `dayNN/input.txt`.
 
 Every day has a `build.sh` that knows its own language, so the Makefile doesn't have to:
@@ -23,5 +27,3 @@ make run DAY=5        # one day
 make test DAY=5       # one day's tests
 make test             # every day, in whatever it was written in
 ```
-
-Stars collected: enough to feel smug, not enough to save Christmas yet.
