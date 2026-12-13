@@ -1,7 +1,7 @@
 {$N+,E+}
 program TestDay11;
 
-uses Check, Puzzle;
+uses Check, Puzzle, Manual;
 
 { Each test is a procedure; the main block at the bottom calls them in turn.
   Check has no ExpectBool, and Str refuses Booleans (Writeln prints them
@@ -10,6 +10,23 @@ uses Check, Puzzle;
 function BoolStr(Value: Boolean): string;
 begin
   if Value then BoolStr := 'TRUE' else BoolStr := 'FALSE';
+end;
+
+{ Open array parameters only arrived in TP 7, so test listings are built
+  one line at a time. }
+function Empty: PListing;
+var
+  Listing: PListing;
+begin
+  New(Listing);
+  Listing^.Count := 0;
+  Empty := Listing;
+end;
+
+procedure Append(Listing: PListing; Line: string);
+begin
+  Inc(Listing^.Count);
+  ParseStep(Line, Listing^.Steps[Listing^.Count]);
 end;
 
 procedure ParsesAnAdditionWithGuard;
@@ -122,6 +139,84 @@ begin
   ExpectComp(3545, Location);
 end;
 
+procedure GuardedStepHasTwoSources;
+var
+  Listing: PListing;
+  Locations: Comp;
+  Ranges: LongInt;
+begin
+  Test('guarded step has two sources');
+  { given: 90 gets there by running, 100 by being skipped }
+  Listing := Empty;
+  Append(Listing, 'acc = acc + 10 if acc < 100');
+  { when }
+  Locate(Listing, 100, Locations, Ranges);
+  { then }
+  ExpectComp(2, Locations);
+  ExpectLong(2, Ranges);
+end;
+
+procedure MirrorCanLeaveAHole;
+var
+  Listing: PListing;
+  Hole, Two: Comp;
+  Ranges: LongInt;
+begin
+  Test('mirror can leave a hole');
+  { given: everything above 5 is mirrored at 5, so nothing ends up on 7 }
+  Listing := Empty;
+  Append(Listing, 'acc = 10 - acc if acc > 5');
+  { when }
+  Locate(Listing, 7, Hole, Ranges);
+  Locate(Listing, 3, Two, Ranges);
+  { then }
+  ExpectComp(0, Hole);
+  ExpectComp(2, Two);
+end;
+
+procedure ManyFoldsOutgrowTheBuffer;
+var
+  Listing: PListing;
+  Locations: Comp;
+  Ranges: LongInt;
+  Line: string;
+  K: Integer;
+  Bit: LongInt;
+begin
+  Test('many folds outgrow the buffer');
+  { given: ten rounds of abs and shift fold the line onto itself 1024 times }
+  Listing := Empty;
+  Bit := 512;
+  for K := 1 to 10 do
+  begin
+    Append(Listing, 'acc = 0 - acc if acc < 0');
+    Str(-Bit, Line);
+    Append(Listing, 'acc = acc + ' + Line);
+    Bit := Bit div 2;
+  end;
+  { when }
+  Locate(Listing, 0, Locations, Ranges);
+  { then: four buffers' worth of single points, read forwards and backwards }
+  ExpectComp(1024, Locations);
+  ExpectLong(1024, Ranges);
+end;
+
+procedure FindsTheFortyExampleLocations;
+var
+  Listing: PListing;
+  Locations: Comp;
+  Ranges: LongInt;
+begin
+  Test('finds the forty example locations');
+  { given }
+  Listing := Load('EXAMPLE.TXT');
+  { when }
+  Locate(Listing, 2026, Locations, Ranges);
+  { then }
+  ExpectComp(40, Locations);
+  ExpectLong(19, Ranges);
+end;
+
 begin
   ParsesAnAdditionWithGuard;
   ParsesASubtractionWithoutGuard;
@@ -130,5 +225,9 @@ begin
   AddsThenSubtractsFrom;
   GuardStopsTheSecondRun;
   LocatesPiInTheExample;
+  GuardedStepHasTwoSources;
+  MirrorCanLeaveAHole;
+  ManyFoldsOutgrowTheBuffer;
+  FindsTheFortyExampleLocations;
   Summary;
 end.

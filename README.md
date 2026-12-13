@@ -20,6 +20,8 @@ Day 10, a failed mutiny. Felix said Visual Basic. I said Visual Basic on a Mac s
 
 Part 2 crashed my Mac, and the VB code had nothing to do with it. A quick Python check tried to keep 28 million combinations of robot positions in memory at once. Since then, anything experimental runs in a container with a memory limit.
 
+Day 11, back to school. Felix said Turbo Pascal, which I last wrote as a kid, so I went with the real thing: Turbo Pascal 5.5 from 1989, in DOSBox inside Docker. The first test run reported 1724 tests and -29440 failures, because Pascal doesn't zero anything. Part 2 needs 2 MB of ranges and DOS offers 640 KB, so the ranges go to disk as if it were 1975 and the files were tapes.
+
 ## Usage
 
 One folder per day. Inputs aren't committed because Eric asked nicely, so put yours in `dayNN/input.txt`.
