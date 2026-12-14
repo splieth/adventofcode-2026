@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS sdk
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS sdk
 WORKDIR /day10
 COPY src/IcyExpanse.vbproj src/
 COPY tests/IcyExpanse.Tests.vbproj tests/
